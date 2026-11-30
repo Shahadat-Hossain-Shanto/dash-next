@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is the Mosaic workspace dashboard, built with Next.js.
 
 ## Getting Started
 
@@ -19,6 +19,28 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Authentication API
+
+Set `NEXT_PUBLIC_API_URL` to the Laravel API root, including `/api`, for example:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
+```
+
+If it is omitted, the app sends requests to `/api` on the current origin. The
+frontend expects these routes:
+
+- `POST /login`, `POST /logout`, `POST /refresh`, and `GET /me`
+- `POST /register`
+- `POST /forgot-password/send-otp`
+- `POST /forgot-password/verify-otp`
+- `POST /forgot-password/reset-password`
+
+The login response must include a bearer `token`, and authenticated responses
+must use the `user` object returned by `/me`. The token is stored in browser
+local storage, attached to API requests, refreshed once after a `401`, and
+removed on logout. The Laravel API must allow the dashboard origin through CORS.
 
 ## Learn More
 

@@ -6,7 +6,7 @@ import {
   ChevronDown,
   LayoutDashboard,
   LifeBuoy,
-  MoreHorizontal,
+  LogOut,
   Settings,
   Sparkles,
   UsersRound,
@@ -14,6 +14,9 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { getInitials } from "@/lib/auth-api";
 
 type SidebarProps = {
   desktopOpen: boolean;
@@ -66,6 +69,22 @@ export default function Sidebar({
 }: SidebarProps) {
   const [peopleOpen, setPeopleOpen] = useState(true);
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, logout } = useAuth();
+
+  async function handleLogout() {
+    try {
+      await logout();
+    } catch (error) {
+      window.alert(
+        error instanceof Error
+          ? `Signed out locally, but the server could not confirm logout: ${error.message}`
+          : "Signed out locally, but the server could not confirm logout.",
+      );
+    } finally {
+      router.replace("/login");
+    }
+  }
 
   return (
     <>
@@ -210,17 +229,24 @@ export default function Sidebar({
           </Link>
           <div className="mt-2 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.04] p-3">
             <div className="flex size-9 items-center justify-center rounded-full bg-indigo-400/20 text-xs font-semibold text-indigo-200 ring-1 ring-inset ring-indigo-300/15">
-              AM
+              {getInitials(user?.name ?? "User")}
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-semibold text-slate-100">
-                Alex Morgan
+                {user?.name}
               </p>
               <p className="truncate text-[11px] text-slate-400">
-                alex@acme.com
+                {user?.email}
               </p>
             </div>
-            <MoreHorizontal size={18} className="text-slate-500" />
+            <button
+              type="button"
+              aria-label="Sign out"
+              onClick={() => void handleLogout()}
+              className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-white/[0.08] hover:text-white"
+            >
+              <LogOut size={17} />
+            </button>
           </div>
         </div>
       </aside>

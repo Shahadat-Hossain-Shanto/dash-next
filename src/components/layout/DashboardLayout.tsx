@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Sidebar from "@/components/layout/Sidebar";
@@ -12,8 +14,14 @@ type DashboardLayoutProps = {
 export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
+  const router = useRouter();
+  const { user, isLoading, sessionError, restoreSession } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
+
+  useEffect(() => {
+    if (!isLoading && !user && !sessionError) router.replace("/login");
+  }, [isLoading, user, sessionError, router]);
 
   useEffect(() => {
     const desktopBreakpoint = window.matchMedia("(min-width: 1024px)");
@@ -34,6 +42,36 @@ export default function DashboardLayout({
     }
 
     setMobileNavOpen((open) => !open);
+  }
+
+  if (!user) {
+    if (sessionError) {
+      return (
+        <main className="flex min-h-screen items-center justify-center bg-[#f7f8fc] px-4">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm">
+            <h1 className="text-lg font-semibold text-slate-900">
+              Could not verify your session
+            </h1>
+            <p className="mt-2 text-sm text-slate-500">{sessionError}</p>
+            <button
+              type="button"
+              onClick={() => void restoreSession()}
+              className="mt-5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+            >
+              Try again
+            </button>
+          </div>
+        </main>
+      );
+    }
+
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#f7f8fc]">
+        <p className="text-sm text-slate-500" role="status">
+          Checking your session...
+        </p>
+      </main>
+    );
   }
 
   return (

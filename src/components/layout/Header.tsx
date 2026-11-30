@@ -1,5 +1,7 @@
 import { Bell, CircleHelp, Menu, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { getInitials } from "@/lib/auth-api";
 
 type HeaderProps = {
   onToggleNavigation: () => void;
@@ -14,6 +16,7 @@ const pageTitles: Record<string, string> = {
 
 export default function Header({ onToggleNavigation }: HeaderProps) {
   const pathname = usePathname();
+  const { user } = useAuth();
   const pageTitle = pageTitles[pathname] ?? "Workspace";
 
   return (
@@ -60,8 +63,12 @@ export default function Header({ onToggleNavigation }: HeaderProps) {
         >
           <CircleHelp size={19} strokeWidth={1.8} />
         </button>
-        <div className="flex size-9 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700 ring-2 ring-white">
-          AM
+        <div
+          aria-label={user?.name}
+          title={user?.name}
+          className="flex size-9 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700 ring-2 ring-white"
+        >
+          {getInitials(user?.name ?? "User")}
         </div>
       </div>
     </header>
