@@ -70,7 +70,7 @@ export default function RoleEditorDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="role-editor-title"
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-slate-950/20"
+        className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-slate-950/20"
       >
         <div className="flex items-start justify-between border-b border-slate-100 px-5 py-5 sm:px-7">
           <div>
@@ -196,11 +196,11 @@ export default function RoleEditorDialog({
                                 />
                                 {category.name}
                               </label>
-                              <div className="grid gap-2 sm:grid-cols-2">
+                              <div className="flex flex-wrap gap-2">
                                 {category.permissions.map((permission) => (
                                   <label
                                     key={permission.id}
-                                    className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-transparent px-2.5 py-2 hover:border-slate-200 hover:bg-slate-50"
+                                    className="inline-flex min-w-[190px] cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 px-3 py-2 hover:border-indigo-200 hover:bg-indigo-50/50"
                                   >
                                     <input
                                       type="checkbox"

@@ -82,13 +82,13 @@ export default function DashboardLayout({
         onClose={() => setMobileNavOpen(false)}
       />
       <div
-        className={`min-h-screen transition-[padding] duration-200 ${
+        className={`flex min-h-screen flex-col transition-[padding] duration-200 ${
           desktopSidebarOpen ? "lg:pl-[264px]" : "lg:pl-0"
         }`}
       >
         <Header onToggleNavigation={toggleSidebar} />
-        <div className="w-full px-[15px] py-7 sm:py-8">
-          {children}
+        <div className="flex w-full flex-1 flex-col px-5 pt-7 sm:pt-8">
+          <div className="flex-1">{children}</div>
           <Footer />
         </div>
       </div>
