@@ -56,6 +56,20 @@ The roles screen uses the following routes relative to `NEXT_PUBLIC_API_URL`:
 Role actions are shown according to the current user’s `api.role.create`,
 `api.role.edit`, and `api.role.destroy` permissions from `/me`.
 
+## User management API
+
+The users screen uses the following routes relative to `NEXT_PUBLIC_API_URL`:
+
+- `GET /users`
+- `GET /role-list` and `POST /user-store`
+- `GET /user-edit-data/{id}` and `PUT /user-update/{id}`
+- `DELETE /user-delete/{id}`
+
+User actions are shown according to `api.user.create`, `api.user.edit`, and
+`api.user.destroy` permissions from `/me`. Creating a user requires a role ID
+and confirmed password; when editing, leave the password fields blank to keep
+the current password.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
