@@ -371,17 +371,11 @@ export default function RolesPage() {
 
   return (
     <main>
-      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="mb-2 text-xs font-medium text-slate-500">
-            People & access
-          </p>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
             Roles & permissions
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
-            Create roles and manage their grouped API permissions.
-          </p>
         </div>
         <div className="flex flex-wrap gap-2 self-start sm:self-auto">
           {canCreate && (

@@ -31,17 +31,11 @@ const recentActivity = [
 export default function OverviewPage() {
   return (
     <main id="overview">
-      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="mb-2 text-xs font-medium text-slate-500">
-            Acme Studio workspace
-          </p>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
             Overview
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
-            A quick look at your users, roles, and workspace activity.
-          </p>
         </div>
         <Link
           href="/users"

@@ -209,18 +209,11 @@ export default function UsersPage() {
   return (
     <>
       <main>
-        <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500">
-              <BriefcaseBusiness size={14} />
-              People & access
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">
-              Users
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+              User List
             </h1>
-            <p className="mt-1.5 text-sm text-slate-500">
-              Manage user profiles and their workspace role assignments.
-            </p>
           </div>
           {canCreate && (
             <button

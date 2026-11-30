@@ -87,7 +87,7 @@ export default function DashboardLayout({
         }`}
       >
         <Header onToggleNavigation={toggleSidebar} />
-        <div className="flex w-full flex-1 flex-col px-5 pt-7 sm:pt-8">
+        <div className="flex w-full flex-1 flex-col px-5 pt-5 sm:pt-">
           <div className="flex-1">{children}</div>
           <Footer />
         </div>
