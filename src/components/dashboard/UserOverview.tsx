@@ -1,5 +1,4 @@
 import {
-  BriefcaseBusiness,
   Check,
   Mail,
   UsersRound,
@@ -11,7 +10,7 @@ export default function UserOverview({ metrics }: { metrics: DashboardMetrics })
   return (
     <section
       aria-label="User overview"
-      className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
     >
       <MetricCard
         label="Total members"
@@ -36,14 +35,6 @@ export default function UserOverview({ metrics }: { metrics: DashboardMetrics })
         trend="neutral"
         icon={Mail}
         iconColor="bg-amber-50 text-amber-600"
-      />
-      <MetricCard
-        label="Teams"
-        value="12"
-        change="Across workspace"
-        trend="neutral"
-        icon={BriefcaseBusiness}
-        iconColor="bg-sky-50 text-sky-600"
       />
     </section>
   );

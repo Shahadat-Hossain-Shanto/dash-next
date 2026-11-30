@@ -160,7 +160,7 @@ export default function Sidebar({
             aria-expanded={peopleOpen}
             onClick={() => setPeopleOpen((open) => !open)}
             className={`flex h-10 w-full items-center justify-between rounded-lg px-3 text-left text-[13px] font-semibold transition-colors ${
-              ["/users", "/roles", "/teams"].includes(pathname)
+              ["/users", "/roles"].includes(pathname)
                 ? "text-white"
                 : "text-slate-200 hover:bg-white/[0.06]"
             }`}
@@ -193,14 +193,6 @@ export default function Sidebar({
                 onClick={onClose}
               >
                 Roles & permissions
-              </SidebarLink>
-              <SidebarLink
-                href="/teams"
-                icon={UsersRound}
-                active={pathname === "/teams"}
-                onClick={onClose}
-              >
-                Teams
               </SidebarLink>
             </div>
           )}

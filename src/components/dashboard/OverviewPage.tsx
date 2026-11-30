@@ -9,7 +9,7 @@ const recentActivity = [
     initials: "OR",
     color: "bg-rose-100 text-rose-700",
     text: "Olivia Rhye",
-    action: "updated the Design team",
+    action: "updated the Design workspace",
     time: "12 minutes ago",
   },
   {
@@ -40,7 +40,7 @@ export default function OverviewPage() {
             Overview
           </h1>
           <p className="mt-1.5 text-sm text-slate-500">
-            A quick look at your people, teams, and workspace activity.
+            A quick look at your users, roles, and workspace activity.
           </p>
         </div>
         <Link

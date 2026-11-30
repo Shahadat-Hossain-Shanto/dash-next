@@ -11,7 +11,6 @@ const pageTitles: Record<string, string> = {
   "/": "Overview",
   "/users": "Users",
   "/roles": "Roles & permissions",
-  "/teams": "Teams",
 };
 
 export default function Header({ onToggleNavigation }: HeaderProps) {

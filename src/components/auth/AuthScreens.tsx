@@ -40,7 +40,7 @@ function AuthFrame({
               A clearer view of the people and work that move you forward.
             </h2>
             <p className="mt-4 text-sm leading-6 text-slate-400">
-              Sign in to manage your team, understand what is happening, and
+              Sign in to manage your workspace, understand what is happening, and
               keep everything moving.
             </p>
           </div>
