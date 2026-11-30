@@ -103,7 +103,7 @@ export default function Sidebar({
           </button>
         </div>
 
-        <button
+        {/* <button
           type="button"
           className="mx-3 mt-4 flex items-center gap-3 rounded-xl border border-white/[0.09] bg-white/[0.04] p-3 text-left transition-colors hover:bg-white/[0.07]"
         >
@@ -119,7 +119,7 @@ export default function Sidebar({
             </span>
           </span>
           <ChevronDown size={15} className="text-slate-500" />
-        </button>
+        </button> */}
 
         <nav
           className="flex-1 overflow-y-auto px-3 pb-4"
