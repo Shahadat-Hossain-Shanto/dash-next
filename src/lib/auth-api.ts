@@ -162,6 +162,13 @@ async function request<T>(
   return body;
 }
 
+export function authenticatedRequest<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
+  return request<T>(path, init);
+}
+
 function jsonBody(value: unknown): RequestInit {
   return {
     method: "POST",

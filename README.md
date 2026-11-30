@@ -42,6 +42,20 @@ must use the `user` object returned by `/me`. The token is stored in browser
 local storage, attached to API requests, refreshed once after a `401`, and
 removed on logout. The Laravel API must allow the dashboard origin through CORS.
 
+## Role management API
+
+The roles screen uses the following routes relative to `NEXT_PUBLIC_API_URL`:
+
+- `GET /roles`
+- `GET /permissions` (returns permissions grouped by `group_name` and `permission_name`)
+- `POST /role-store`
+- `GET /role-edit-data/{id}`
+- `PUT /role-update/{id}`
+- `DELETE /role-delete/{id}`
+
+Role actions are shown according to the current user’s `api.role.create`,
+`api.role.edit`, and `api.role.destroy` permissions from `/me`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
